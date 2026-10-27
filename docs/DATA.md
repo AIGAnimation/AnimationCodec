@@ -9,7 +9,7 @@ non-commercial and several forbid redistribution.
 | `dataset` | name in the paper | clips | hours | test clips | source |
 |---|---|---|---|---|---|
 | `fc_hiphi` | HiPHI | 17,626 | 308.7 | 367 | [noitomrobotics/HiPHI](https://huggingface.co/datasets/noitomrobotics/HiPHI) (gated) |
-| `fc_bones_seed` | BONES-SEED | 71,132 | 144.2 | 1,437 | [bones-studio/seed](https://huggingface.co/datasets/bones-studio/seed) (originals, mirrors not used) |
+| `fc_online_mocap` | large online mocap | 71,132 | 144.2 | 1,437 | not listed (see below) |
 | `fc_motionx` | Motion-X | 52,464 | 86.7 | 1,060 | [Motion-X](https://github.com/IDEA-Research/Motion-X) `smplx_322`, converted to BVH (SMPL-X 55 joints) |
 | `fc_beat` | BEAT | 1,945 | 62.6 | 39 | [BEAT](https://github.com/PantoMatrix/BEAT) English v0.2.1 |
 | `fc_motionpersona` | MotionPersona | 2,993 | 39.4 | 60 | [myshi/MotionPersona](https://huggingface.co/datasets/myshi/MotionPersona) |
@@ -44,13 +44,16 @@ non-commercial and several forbid redistribution.
 KIT-ML (`fc_kit_ml`, 10.9 h) was converted and ingested but is excluded from both sides: its overlap with AMASS-KIT and
 CMU could not be verified. In total, 389 byte duplicates and 99 files with NaN values are also excluded.
 
+`fc_online_mocap` is listed without its source, and its clip and take names in the split file are replaced by
+numbers.
+
 **Converted datasets.** Motion-X is written as SMPL-X 55-joint BVH, with a per-clip skeleton from the clip's mean shape;
 the converted BVH matches the reference `smplx` model within 1.2e-3 cm. AnimationGPT and HumanAct12 use HumanML3D's 22
 joints plus 5 zero-offset branch joints. KIT-ML uses its 21 joints. The conversion code is not part of this release.
 
 **Header fixes**: `fc_amass` frame time 0.05 (the files claim 30 fps, the data is 20 fps); 9 BEAT takes
 with a 24 fps header and 120 fps data; 249 BEAT takes whose `Frames:` count exceeds the motion lines. Units:
-`fc_for_elise` and `fc_bones_seed` are physical centimetres (encode them with `--scale 1`). Every other
+`fc_for_elise` and `fc_online_mocap` are physical centimetres (encode them with `--scale 1`). Every other
 dataset uses `acl_profile`'s automatic rule.
 
 ## Split v2
